@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CloudKeep | File Storage & Sharing</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#">Cloud<span>Keep</span></a>
+        <div class="plan-badge"><span></span> Private S3 connected · ₹0 plan</div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">CLOUD-BASED FILE STORAGE</p>
+          <h1>Your files, neatly kept and easy to share.</h1>
+          <p class="intro">Upload, organize, download, and share files from a private Amazon S3 bucket. Files are limited to 5 MB to keep this mini-project safely small.</p>
+        </div>
+        <button class="primary-button" id="uploadButton">+ Upload files</button>
+        <input id="fileInput" type="file" multiple hidden />
+      </section>
+
+      <section class="stats" aria-label="Storage summary">
+        <article><p>Total files</p><strong id="fileCount">0</strong></article>
+        <article><p>Local storage used</p><strong id="storageUsed">0 B</strong></article>
+        <article><p>Shared files</p><strong id="sharedCount">0</strong></article>
+      </section>
+
+      <section class="files-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">MY STORAGE</p><h2>Files</h2></div>
+          <button class="secondary-button" id="clearButton">Clear demo files</button>
+        </div>
+        <div class="drop-zone" id="dropZone">
+          <div class="upload-icon">↑</div>
+          <p><strong>Drop files here</strong> or click to browse</p>
+          <small>Files are stored privately in your Amazon S3 bucket.</small>
+        </div>
+        <div class="empty-state" id="emptyState">No files yet. Upload a file to begin your demo.</div>
+        <div class="file-list" id="fileList" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <dialog id="shareDialog">
+      <button class="close" id="closeDialog" aria-label="Close">×</button>
+      <p class="eyebrow">SHARE FILE</p>
+      <h2 id="shareFileName">File</h2>
+      <p>Copy this demo link. When connected to S3 later, this will become a secure sharing link.</p>
+      <div class="link-box"><input id="shareLink" readonly /><button id="copyButton">Copy</button></div>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "cloudkeep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private local dashboard for an Amazon S3 file-storage mini-project",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.900.0",
+    "@aws-sdk/s3-request-presigner": "^3.900.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}
